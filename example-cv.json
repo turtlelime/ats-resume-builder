@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "cv": {
+    "name": "Amira Haddad",
+    "title": "Senior Product Designer",
+    "email": "amira.haddad@example.com",
+    "phone": "+44 20 7946 0958",
+    "location": "London, UK",
+    "summary": "Product designer with 8 years of experience shipping consumer and B2B products. I turn research into simple interfaces and work closely with engineering to get them built.",
+    "workEntries": [
+      {
+        "role": "Senior Product Designer",
+        "company": "Northwind Health",
+        "start": "Mar 2021",
+        "end": "Present",
+        "description": [
+          "Led the redesign of the patient booking flow, raising completed bookings by 23%.",
+          "Built and maintain the design system used by 6 product teams."
+        ]
+      },
+      {
+        "title": "Product Designer - Fabrikam",
+        "date": "Jun 2017 - Feb 2021",
+        "description": "Designed onboarding and billing for a 40k-customer SaaS product."
+      }
+    ],
+    "education": [
+      {
+        "degree": "BA (Hons)",
+        "field": "Interaction Design",
+        "institution": "University of the Arts London",
+        "location": "London, UK",
+        "from": "2013",
+        "to": "2016"
+      }
+    ],
+    "tools": [
+      {
+        "name": "Figma",
+        "level": 5
+      },
+      {
+        "name": "User research",
+        "level": 4
+      },
+      "Prototyping",
+      "HTML/CSS"
+    ],
+    "languages": [
+      {
+        "name": "English",
+        "proficiency": "Native"
+      },
+      {
+        "name": "Arabic",
+        "proficiency": "Fluent"
+      }
+    ],
+    "projects": [
+      {
+        "name": "Open Booking Kit",
+        "link": "github.com/amira/booking-kit",
+        "date": "2023",
+        "description": "Open-source accessible booking components, 1.2k GitHub stars."
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Certified Usability Analyst",
+        "issuer": "HFI",
+        "date": "2019"
+      }
+    ],
+    "customSections": [
+      {
+        "id": "awards",
+        "title": "Awards",
+        "body": "UX Design Awards, shortlist (2022)"
+      }
+    ],
+    "sectionOrder": [
+      "summary",
+      "experience",
+      "projects",
+      "education",
+      "certifications",
+      "custom-awards",
+      "skills",
+      "languages"
+    ]
+  },
+  "design": {
+    "template": "classic",
+    "accentColor": "#0f766e",
+    "headingFont": "spacegrotesk",
+    "bodyFont": "inter",
+    "headingStyle": "rule",
+    "skillStyle": "tags",
+    "photo": "none"
+  }
+}

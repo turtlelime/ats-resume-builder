@@ -1,0 +1,199 @@
+# ATS Resume Builder
+
+> Free online resume / CV builder at https://turtlelime.github.io/ats-resume-builder. No sign-up, no server: everything runs in the browser and is saved in the browser's localStorage. People edit a live A4 or US Letter preview and download it as a PDF.
+
+This file tells AI agents (chat assistants, browser agents, coding agents) how to create a finished resume on this site for a person. Resume data is plain JSON in one documented format; there is no API key and no backend.
+
+## Ways to create a resume
+
+1. **Open a link (best for any agent that can produce a URL).** Build the JSON, then open or give the person:
+   `https://turtlelime.github.io/ats-resume-builder/#cv=<data>`
+   where `<data>` is the JSON either base64url-encoded (UTF-8) or URI-encoded with `encodeURIComponent`. The editor opens with the resume filled in, and the person can edit it and click **Download PDF**. The data is in the URL fragment, so it is never sent to any server.
+   - Very long resumes or ones with an inline photo can exceed URL limits. Then host the JSON at a public https URL that allows CORS (for example a GitHub Gist "raw" link) and use `https://turtlelime.github.io/ats-resume-builder/#cv-url=<URL-encoded https URL>`.
+2. **Paste JSON (best for chat assistants without links, and for browser agents).** Tell the person, or do it yourself in the browser: open https://turtlelime.github.io/ats-resume-builder, click **Import** in the top bar, paste the JSON into the text box (`#cv-import-json`) and click **Load resume** (`#cv-import-load`).
+3. **JavaScript (for agents that control a browser with script access, e.g. Playwright or Puppeteer).** On https://turtlelime.github.io/ats-resume-builder, after the page has loaded:
+   - `window.cvGenerator.importCv(data)` loads an object or JSON string and returns `{ ok, warnings, error }`.
+   - `window.cvGenerator.exportCv()` returns the current resume in the same format.
+   - `window.cvGenerator.shareLink()` returns a `#cv=` link for the current resume.
+   - `window.cvGenerator.schema` is the JSON Schema.
+   - To save a PDF headlessly, call `page.pdf({ preferCSSPageSize: true, printBackground: true })` (Playwright) after import. Print CSS already hides the editor and sizes the page. In a normal browser, `window.cvGenerator.downloadPdf()` opens the print dialog ("Save as PDF").
+4. **Editing by hand in the UI.** Every text on the preview is directly editable: click it, select all (Ctrl/Cmd+A selects only that field), and type. "+ Add" buttons under each section add entries; the left panel has the Layout, Style, Text and Sections tabs. Prefer methods 1 to 3: they are faster and exact.
+
+Importing replaces the current resume content. The person can click **Undo** on the notice that appears.
+
+## Recommended workflow
+
+1. Collect the person's details: contact info, target role, work history with dates, education, skills, languages, and anything else they want (projects, certifications, awards). Ask for an existing resume or LinkedIn text if they have one.
+2. Write the content: a 2 to 4 sentence summary aimed at the target role, 2 to 5 bullets per job starting with action verbs, quantified where the person's facts support it. Never invent employers, dates, degrees or numbers.
+3. Build the JSON below. Omit sections the person doesn't have: empty sections are hidden automatically.
+4. Give the person the link (method 1), or the JSON plus the paste instructions (method 2).
+5. Tell them to review it, adjust the design in the left panel if they like, and click **Download PDF**.
+
+## Data format
+
+Top level: `{ "version": 1, "cv": { ... }, "design": { ... } }`. Only `cv.name` is required. All text is plain text: HTML is shown literally, `\n` makes a line break, and an array of strings makes one "• " bullet line per item.
+
+`cv` fields:
+- `name`, `title` (headline under the name), `email`, `phone`, `location`, `summary`
+- `photo`: optional https image URL or `data:image/...;base64,` URL
+- `workEntries`: `[{ title | role + company, date | start + end, description }]`, most recent first
+- `education`: `[{ degree, field, institution, location, from, to }]`
+- `tools` (skills): `["Skill", { "name": "Skill", "level": 1-5 }]`
+- `languages`: `["English", { "name": "French", "proficiency": "Fluent" }]`
+- `projects`: `[{ name, link, date, description }]`
+- `certifications`: `[{ name, issuer, date }]`
+- `customSections`: `[{ id, title, body }]` for Awards, Publications, Volunteering, Interests, etc.
+- `sectionOrder`: section ids in display order. Built-in: `summary`, `experience`, `projects`, `education`, `certifications`, `skills`, `languages`. A custom section is `custom-<id>`. Sidebar templates always show skills and languages in the sidebar.
+- `hiddenSections`: ids to hide. Omit it to hide empty sections automatically.
+
+`design` fields (all optional):
+- `template`: `clean` (Clean), `header` (Band), `minimal` (Centred), `classicSerif` (Classic Serif), `classic` (Sidebar), `classicRight` (Sidebar right)
+- `accentColor` (headings and name), `sidebarColor`, `bgColor`, `textColor`, `gradientFrom`, `gradientTo` (the two gradient colours, used when `gradient` is not `none`): `#rrggbb`
+- `headingFont`, `bodyFont`: `inter`, `roboto`, `lato`, `poppins`, `opensans`, `montserrat`, `plex`, `spacegrotesk`, `merriweather`, `playfair`, `garamond`, `sourceserif`
+- `margin`: `narrow`, `normal`, `wide`
+- `spacing`: `compact`, `normal`, `airy`
+- `paper`: `a4`, `letter`
+- `headingStyle`: `rule`, `caps`, `band`, `plain`
+- `photo`: `circle`, `rounded`, `square`, `none`
+- `skillStyle`: `tags`, `bars`, `dots`, `list`
+- `size`: `s`, `m`, `l`, `xl`
+- `leading`: `tight`, `normal`, `relaxed`
+- `gradient`: `none`, `vertical`, `diagonal`, `horizontal`, `radial`
+- `gradientArea`: `page`, `accent`, `both`
+- `gradientStrength`: `subtle`, `medium`, `bold`
+
+Smallest valid input:
+
+```json
+{"cv":{"name":"Jane Doe","title":"Data Analyst","email":"jane@example.com","summary":"Analyst with 4 years of SQL and Python."}}
+```
+
+Its link: https://turtlelime.github.io/ats-resume-builder/#cv=eyJjdiI6eyJuYW1lIjoiSmFuZSBEb2UiLCJ0aXRsZSI6IkRhdGEgQW5hbHlzdCIsImVtYWlsIjoiamFuZUBleGFtcGxlLmNvbSIsInN1bW1hcnkiOiJBbmFseXN0IHdpdGggNCB5ZWFycyBvZiBTUUwgYW5kIFB5dGhvbi4ifX0
+
+Full example:
+
+```json
+{
+  "version": 1,
+  "cv": {
+    "name": "Amira Haddad",
+    "title": "Senior Product Designer",
+    "email": "amira.haddad@example.com",
+    "phone": "+44 20 7946 0958",
+    "location": "London, UK",
+    "summary": "Product designer with 8 years of experience shipping consumer and B2B products. I turn research into simple interfaces and work closely with engineering to get them built.",
+    "workEntries": [
+      {
+        "role": "Senior Product Designer",
+        "company": "Northwind Health",
+        "start": "Mar 2021",
+        "end": "Present",
+        "description": [
+          "Led the redesign of the patient booking flow, raising completed bookings by 23%.",
+          "Built and maintain the design system used by 6 product teams."
+        ]
+      },
+      {
+        "title": "Product Designer - Fabrikam",
+        "date": "Jun 2017 - Feb 2021",
+        "description": "Designed onboarding and billing for a 40k-customer SaaS product."
+      }
+    ],
+    "education": [
+      {
+        "degree": "BA (Hons)",
+        "field": "Interaction Design",
+        "institution": "University of the Arts London",
+        "location": "London, UK",
+        "from": "2013",
+        "to": "2016"
+      }
+    ],
+    "tools": [
+      {
+        "name": "Figma",
+        "level": 5
+      },
+      {
+        "name": "User research",
+        "level": 4
+      },
+      "Prototyping",
+      "HTML/CSS"
+    ],
+    "languages": [
+      {
+        "name": "English",
+        "proficiency": "Native"
+      },
+      {
+        "name": "Arabic",
+        "proficiency": "Fluent"
+      }
+    ],
+    "projects": [
+      {
+        "name": "Open Booking Kit",
+        "link": "github.com/amira/booking-kit",
+        "date": "2023",
+        "description": "Open-source accessible booking components, 1.2k GitHub stars."
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Certified Usability Analyst",
+        "issuer": "HFI",
+        "date": "2019"
+      }
+    ],
+    "customSections": [
+      {
+        "id": "awards",
+        "title": "Awards",
+        "body": "UX Design Awards, shortlist (2022)"
+      }
+    ],
+    "sectionOrder": [
+      "summary",
+      "experience",
+      "projects",
+      "education",
+      "certifications",
+      "custom-awards",
+      "skills",
+      "languages"
+    ]
+  },
+  "design": {
+    "template": "classic",
+    "accentColor": "#0f766e",
+    "headingFont": "spacegrotesk",
+    "bodyFont": "inter",
+    "headingStyle": "rule",
+    "skillStyle": "tags",
+    "photo": "none"
+  }
+}
+```
+
+## Making a link in code
+
+```js
+const json = JSON.stringify(data);
+const b64url = btoa(String.fromCharCode(...new TextEncoder().encode(json)))
+  .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const link = "https://turtlelime.github.io/ats-resume-builder/#cv=" + b64url;
+// Or, without base64: "https://turtlelime.github.io/ats-resume-builder/#cv=" + encodeURIComponent(json)
+```
+
+```python
+import base64, json
+link = "https://turtlelime.github.io/ats-resume-builder/#cv=" + base64.urlsafe_b64encode(json.dumps(data).encode()).decode().rstrip("=")
+```
+
+## Links
+
+- [JSON Schema](https://turtlelime.github.io/ats-resume-builder/cv-schema.json): machine-readable version of the format above
+- [Example resume JSON](https://turtlelime.github.io/ats-resume-builder/example-cv.json)
+- [Guide for people using AI assistants](https://turtlelime.github.io/ats-resume-builder/ai): includes a ready-to-copy prompt
+- [Resume editor](https://turtlelime.github.io/ats-resume-builder/)

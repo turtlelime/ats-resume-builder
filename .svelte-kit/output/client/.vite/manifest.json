@@ -1,0 +1,143 @@
+{
+  ".svelte-kit/generated/build/client-optimized/app.js": {
+    "file": "_app/immutable/entry/app.CgpGEfms.js",
+    "name": "entry/app",
+    "src": ".svelte-kit/generated/build/client-optimized/app.js",
+    "isEntry": true,
+    "imports": [
+      "_R788qrqa.js"
+    ],
+    "dynamicImports": [
+      ".svelte-kit/generated/build/client-optimized/nodes/0.js",
+      ".svelte-kit/generated/build/client-optimized/nodes/1.js",
+      ".svelte-kit/generated/build/client-optimized/nodes/2.js",
+      ".svelte-kit/generated/build/client-optimized/nodes/3.js",
+      ".svelte-kit/generated/build/shared/error-template.js"
+    ]
+  },
+  ".svelte-kit/generated/build/client-optimized/nodes/0.js": {
+    "file": "_app/immutable/nodes/0.pRVA1o85.js",
+    "name": "nodes/0",
+    "src": ".svelte-kit/generated/build/client-optimized/nodes/0.js",
+    "isEntry": true,
+    "imports": [
+      "_D1YQiOSD.js"
+    ],
+    "css": [
+      "_app/immutable/assets/0.BjbmYZXS.css"
+    ]
+  },
+  ".svelte-kit/generated/build/client-optimized/nodes/1.js": {
+    "file": "_app/immutable/nodes/1.BRnwD8Rb.js",
+    "name": "nodes/1",
+    "src": ".svelte-kit/generated/build/client-optimized/nodes/1.js",
+    "isEntry": true,
+    "imports": [
+      "_D1YQiOSD.js",
+      "_S6Y9wk5O.js"
+    ]
+  },
+  ".svelte-kit/generated/build/client-optimized/nodes/2.js": {
+    "file": "_app/immutable/nodes/2.Bxx6tBIM.js",
+    "name": "nodes/2",
+    "src": ".svelte-kit/generated/build/client-optimized/nodes/2.js",
+    "isEntry": true,
+    "imports": [
+      "_D1YQiOSD.js",
+      "_DAObS311.js",
+      "_C_0_euM7.js",
+      "_R788qrqa.js"
+    ],
+    "dynamicImports": [
+      "src/lib/agent/docxImport.js"
+    ],
+    "css": [
+      "_app/immutable/assets/2.kfFXbEen.css"
+    ]
+  },
+  ".svelte-kit/generated/build/client-optimized/nodes/3.js": {
+    "file": "_app/immutable/nodes/3.0DP5jRw2.js",
+    "name": "nodes/3",
+    "src": ".svelte-kit/generated/build/client-optimized/nodes/3.js",
+    "isEntry": true,
+    "imports": [
+      "_D1YQiOSD.js",
+      "_C_0_euM7.js",
+      "_DAObS311.js"
+    ]
+  },
+  ".svelte-kit/generated/build/shared/error-template.js": {
+    "file": "_app/immutable/chunks/Beqi9dRN.js",
+    "name": "error-template",
+    "src": ".svelte-kit/generated/build/shared/error-template.js",
+    "isDynamicEntry": true
+  },
+  "_C_0_euM7.js": {
+    "file": "_app/immutable/chunks/C_0_euM7.js",
+    "name": "env",
+    "imports": [
+      "node_modules/@sveltejs/kit/src/runtime/client/payload.js"
+    ]
+  },
+  "_D1YQiOSD.js": {
+    "file": "_app/immutable/chunks/D1YQiOSD.js",
+    "name": "client"
+  },
+  "_DAObS311.js": {
+    "file": "_app/immutable/chunks/DAObS311.js",
+    "name": "themeStore",
+    "imports": [
+      "_D1YQiOSD.js",
+      "_C_0_euM7.js"
+    ]
+  },
+  "_R788qrqa.js": {
+    "file": "_app/immutable/chunks/R788qrqa.js",
+    "name": "preload-helper"
+  },
+  "_S6Y9wk5O.js": {
+    "file": "_app/immutable/chunks/S6Y9wk5O.js",
+    "name": "client.svelte",
+    "imports": [
+      "_D1YQiOSD.js",
+      "_C_0_euM7.js"
+    ]
+  },
+  "node_modules/@sveltejs/kit/src/runtime/client/client-entry.js": {
+    "file": "_app/immutable/chunks/Cd6HTdHu.js",
+    "name": "client-entry",
+    "src": "node_modules/@sveltejs/kit/src/runtime/client/client-entry.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_D1YQiOSD.js",
+      "_C_0_euM7.js",
+      "_S6Y9wk5O.js",
+      "node_modules/@sveltejs/kit/src/runtime/client/payload.js"
+    ]
+  },
+  "node_modules/@sveltejs/kit/src/runtime/client/entry.js": {
+    "file": "_app/immutable/entry/start.DvJQmqwu.js",
+    "name": "entry/start",
+    "src": "node_modules/@sveltejs/kit/src/runtime/client/entry.js",
+    "isEntry": true,
+    "imports": [
+      "node_modules/@sveltejs/kit/src/runtime/client/payload.js",
+      "_R788qrqa.js"
+    ],
+    "dynamicImports": [
+      "node_modules/@sveltejs/kit/src/runtime/client/client-entry.js"
+    ]
+  },
+  "node_modules/@sveltejs/kit/src/runtime/client/payload.js": {
+    "file": "_app/immutable/entry/payload.DSmR2FwN.js",
+    "name": "entry/payload",
+    "src": "node_modules/@sveltejs/kit/src/runtime/client/payload.js",
+    "isEntry": true
+  },
+  "src/lib/agent/docxImport.js": {
+    "file": "_app/immutable/chunks/eqiCHhgz.js",
+    "name": "docxImport",
+    "src": "src/lib/agent/docxImport.js",
+    "isDynamicEntry": true
+  }
+}

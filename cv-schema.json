@@ -1,0 +1,429 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ats-resume-builder/turtlelime.github.io/ats-resume-builder/cv-schema.json",
+  "title": "ATS Resume Builder resume data",
+  "description": "Resume data for https://turtlelime.github.io/ats-resume-builder. Every text value is plain text (HTML is shown literally). All fields are optional except cv.name.",
+  "type": "object",
+  "required": [
+    "cv"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "cv": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string",
+          "description": "Headline under the name, e.g. the target job title."
+        },
+        "email": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "photo": {
+          "type": "string",
+          "description": "Optional https:// image URL or data:image/(png|jpeg|webp|gif);base64,... URL."
+        },
+        "summary": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Plain text. Use \\n for line breaks, or an array of strings to get one bullet per item."
+        },
+        "workEntries": {
+          "type": "array",
+          "description": "Work experience, most recent first. Give title, or role + company. Give date, or start + end.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              },
+              "company": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string"
+              },
+              "start": {
+                "type": "string"
+              },
+              "end": {
+                "type": "string"
+              },
+              "description": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ],
+                "description": "Plain text. Use \\n for line breaks, or an array of strings to get one bullet per item."
+              }
+            }
+          }
+        },
+        "education": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "degree": {
+                "type": "string"
+              },
+              "field": {
+                "type": "string"
+              },
+              "institution": {
+                "type": "string"
+              },
+              "location": {
+                "type": "string"
+              },
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "tools": {
+          "type": "array",
+          "description": "Skills. A string, or { name, level } where level 1-5 drives the bars/dots skill styles.",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "level": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "proficiency": {
+                    "type": "string"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "projects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "link": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string"
+              },
+              "description": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ],
+                "description": "Plain text. Use \\n for line breaks, or an array of strings to get one bullet per item."
+              }
+            }
+          }
+        },
+        "certifications": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "issuer": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "customSections": {
+          "type": "array",
+          "description": "Free-text sections such as Awards, Publications, Volunteering, Interests.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": [
+                  "string",
+                  "number"
+                ],
+                "description": "Optional. Only needed to refer to a custom section in sectionOrder."
+              },
+              "title": {
+                "type": "string"
+              },
+              "body": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ],
+                "description": "Plain text. Use \\n for line breaks, or an array of strings to get one bullet per item."
+              }
+            }
+          }
+        },
+        "sectionOrder": {
+          "type": "array",
+          "description": "Order of sections. Built-in ids: summary, experience, projects, education, certifications, skills, languages; custom sections are \"custom-<id>\". Missing ones are appended.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hiddenSections": {
+          "type": "array",
+          "description": "Section ids to hide. If omitted, every empty section is hidden automatically.",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "design": {
+      "type": "object",
+      "description": "Optional look and layout. Anything omitted keeps its current value.",
+      "properties": {
+        "template": {
+          "enum": [
+            "clean",
+            "header",
+            "minimal",
+            "classicSerif",
+            "classic",
+            "classicRight"
+          ]
+        },
+        "accentColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Headings, name, links."
+        },
+        "sidebarColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Sidebar background. Defaults to a light tint of accentColor."
+        },
+        "bgColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Page colour."
+        },
+        "textColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "gradientFrom": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "First gradient colour. Only used when gradient is not \"none\"."
+        },
+        "gradientTo": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Second gradient colour."
+        },
+        "headingFont": {
+          "enum": [
+            "inter",
+            "roboto",
+            "lato",
+            "poppins",
+            "opensans",
+            "montserrat",
+            "plex",
+            "spacegrotesk",
+            "merriweather",
+            "playfair",
+            "garamond",
+            "sourceserif"
+          ]
+        },
+        "bodyFont": {
+          "enum": [
+            "inter",
+            "roboto",
+            "lato",
+            "poppins",
+            "opensans",
+            "montserrat",
+            "plex",
+            "spacegrotesk",
+            "merriweather",
+            "playfair",
+            "garamond",
+            "sourceserif"
+          ]
+        },
+        "margin": {
+          "enum": [
+            "narrow",
+            "normal",
+            "wide"
+          ]
+        },
+        "spacing": {
+          "enum": [
+            "compact",
+            "normal",
+            "airy"
+          ]
+        },
+        "paper": {
+          "enum": [
+            "a4",
+            "letter"
+          ]
+        },
+        "headingStyle": {
+          "enum": [
+            "rule",
+            "caps",
+            "band",
+            "plain"
+          ]
+        },
+        "photo": {
+          "enum": [
+            "circle",
+            "rounded",
+            "square",
+            "none"
+          ]
+        },
+        "skillStyle": {
+          "enum": [
+            "tags",
+            "bars",
+            "dots",
+            "list"
+          ]
+        },
+        "size": {
+          "enum": [
+            "s",
+            "m",
+            "l",
+            "xl"
+          ]
+        },
+        "leading": {
+          "enum": [
+            "tight",
+            "normal",
+            "relaxed"
+          ]
+        },
+        "gradient": {
+          "enum": [
+            "none",
+            "vertical",
+            "diagonal",
+            "horizontal",
+            "radial"
+          ]
+        },
+        "gradientArea": {
+          "enum": [
+            "page",
+            "accent",
+            "both"
+          ]
+        },
+        "gradientStrength": {
+          "enum": [
+            "subtle",
+            "medium",
+            "bold"
+          ]
+        }
+      }
+    }
+  }
+}
